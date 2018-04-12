@@ -9,7 +9,10 @@ No more!
 
 FFT version 3.0 is a wrapper for the famous FFTW (www.fftw.org/) written in C++, that allows input from multi-column time series files scaling the results so that the FFT of a signal
 
-S(t) = a * sin(nu * t * 2 * pi)
+```math #yourmathlabel
+  S(t) = a sin(2 PI nu t) 
+```
+
 
 would result in an amplitude "a" peaking at the frequency "nu" irrespective of the number of samples the time series contains.
 
@@ -26,13 +29,23 @@ file requirements:  fft.inn //input file,
 
 1) Download the code
 2) unzip the package fft-3.zip
-3) run the configure script: ./configure
-4) make
-5) make install
-
+3) run the configure script: 
+```console
+./configure
+```
+4) compile with 
+```console
+make
+```
+5) install with
+```console
+make install
+```
 ALTERNATIVELY...
-*) in case you do not have the "make" utility installed compile with e.g.: g++ fft.cpp -o fft3.exe -lfftw -lm
-
+*) in case you do not have the "make" utility installed compile with e.g.: 
+```console
+g++ fft.cpp -o fft3.exe -lfftw -lm
+```
 6) modify the input file: fft.inn to include your time series file name and adjust other parameters
 7) run fft
 8) the output file: fft.csv (comma separated value format) contains the (resolved) frequencies, periods and the signal amplitudes. Optionally real and imaginary FFT results can be desplayed (modify fft.inn)
